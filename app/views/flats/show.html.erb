@@ -1,0 +1,26 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-start">
+    <div>
+      <h1><%= @flat.name %></h1>
+      <p class="text-muted"><%= @flat.address %></p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <%= link_to "Edit", edit_flat_path(@flat), class: "btn btn-outline-primary" %>
+      <%= link_to "Delete", flat_path(@flat),
+          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+          class: "btn btn-outline-danger" %>
+    </div>
+  </div>
+
+  <p><%= @flat.description %></p>
+
+  <p class="mb-0">
+    <i class="fa-solid fa-people-group"></i> <%= @flat.number_of_guests %>
+    <span class="ms-2">
+      <i class="fa-solid fa-euro-sign"></i> <%= @flat.price_per_night %>
+    </span>
+  </p>
+
+  <%= link_to "Back", flats_path, class: "btn btn-link mt-3" %>
+</div>
