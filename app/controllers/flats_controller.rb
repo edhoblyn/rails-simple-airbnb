@@ -1,14 +1,18 @@
 class FlatsController < ApplicationController
   def index
-    @flats = Flat.all
-  end
-
-  def new
-    @flat = Flat.new
+    if params[:query].present?
+      @flats = Flat.where("name LIKE ?", "%#{params[:query]}%")
+    else
+      @flats = Flat.all
+    end
   end
 
   def show
     @flat = Flat.find(params[:id])
+  end
+
+  def new
+    @flat = Flat.new
   end
 
   def create
@@ -26,7 +30,6 @@ class FlatsController < ApplicationController
 
   def update
     @flat = Flat.find(params[:id])
-
     if @flat.update(flat_params)
       redirect_to flat_path(@flat)
     else
