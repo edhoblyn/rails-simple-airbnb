@@ -1,5 +1,19 @@
 <div class="container py-4">
   <h1 class="fw-bold">All our Flats</h1>
+  <div class="d-flex justify-content-end mb-3">
+  <%= form_with url: flats_path, method: :get, local: true, class: "d-flex gap-2" do %>
+    <%= hidden_field_tag :query, params[:query] %>
+
+    <%= select_tag :sort,
+          options_for_select(
+            [["Sort by price", ""], ["Price: low to high", "price_asc"], ["Price: high to low", "price_desc"]],
+            params[:sort]
+          ),
+          class: "form-select" %>
+
+    <%= submit_tag "Apply", class: "btn btn-outline-secondary" %>
+  <% end %>
+</div>
   <p class="text-muted">All <%= @flats.count %> flats.</p>
 
   <div class="row">

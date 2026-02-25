@@ -5,6 +5,12 @@ class FlatsController < ApplicationController
     else
       @flats = Flat.all
     end
+
+    if params[:sort] == "price_asc"
+      @flats = @flats.order(:price_per_night)
+    elsif params[:sort] == "price_desc"
+      @flats = @flats.order(price_per_night: :desc)
+    end
   end
 
   def show
